@@ -102,7 +102,7 @@ async def analyze_email(file: UploadFile = File(...)):
         except Exception:
             pass
 
-    urls = sorted(set(re.findall(r"https?://[^\s<>\"')]+", body_text)))
+    urls = sorted(set(re.findall(r"""https?://[^\s<>"')]+""", body_text)))
 
     # 6. Extract attachment metadata & SHA-256 hashes
     attachments = []
